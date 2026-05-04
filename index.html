@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarish Akhtar | Portfolio</title>
+
+<style>
+* { box-sizing: border-box; }
+
+:root {
+  --dark: #2c163b;
+  --soft-pink: #ffe4f5;
+  --pink-card: #ffaddb;
+  --yellow: #ffec72;
+  --blue: #63cfff;
+  --green: #89ff9f;
+  --purple-icon: #d7b4ff;
+  --shadow: 7px 7px 0 rgba(0,0,0,.26);
+  --hand: "Comic Sans MS", "Bradley Hand", "Segoe Print", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--dark);
+  background:
+    radial-gradient(circle at 8% 88%, #ffd85f 0 5%, transparent 8%),
+    radial-gradient(circle at 82% 24%, rgba(255,255,255,.18) 0 8%, transparent 13%),
+    linear-gradient(135deg, #7d32da 0%, #d52ada 52%, #ff8dce 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background-image:
+    linear-gradient(rgba(255,255,255,.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.55) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Screen-reader-only text */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 20px;
+  background: var(--yellow);
+  color: var(--dark);
+  border: 3px solid var(--dark);
+  padding: 10px 14px;
+  z-index: 999;
+  font-weight: 900;
+}
+
+.skip-link:focus {
+  top: 20px;
+}
+
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.topbar {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  top: 18px;
+  z-index: 100;
+  height: 50px;
+  border: 3px solid var(--dark);
+  background: var(--yellow);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+}
+
+.os-badge {
+  border: 2px solid var(--dark);
+  background: #d7b4ff;
+  padding: 7px 13px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.2);
+}
+
+.clock {
+  border: 2px solid var(--dark);
+  background: #ffd7f1;
+  padding: 7px 13px;
+}
+
+.hero-note {
+  position: absolute;
+  top: 125px;
+  left: 38px;
+  z-index: 20;
+  width: 430px;
+  border: 3px solid var(--dark);
+  background: var(--pink-card);
+  border-radius: 0 24px 0 24px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+  transform: rotate(-1.6deg);
+  cursor: grab;
+}
+
+.hero-note h1 {
+  margin: 0 0 12px;
+  font-size: 42px;
+  line-height: 1;
+}
+
+.hero-note p {
+  margin: 0;
+  max-width: 34ch;
+  line-height: 1.5;
+  font-size: 18px;
+}
+
+.icons {
+  position: absolute;
+  right: 72px;
+  top: 135px;
+  z-index: 80;
+  display: grid;
+  grid-template-columns: repeat(2, 125px);
+  gap: 25px;
+}
+
+.desktop-icon {
+  border: 0;
+  background: transparent;
+  text-align: center;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  color: var(--dark);
+  animation: float 3.2s ease-in-out infinite;
+}
+
+.desktop-icon:nth-child(2) { animation-delay: .35s; }
+.desktop-icon:nth-child(3) { animation-delay: .7s; }
+.desktop-icon:nth-child(4) { animation-delay: 1.05s; }
+.desktop-icon:nth-child(5) { animation-delay: 1.4s; }
+
+.icon-box {
+  width: 92px;
+  height: 78px;
+  margin: 0 auto 9px;
+  border: 3px solid var(--dark);
+  box-shadow: 5px 5px 0 rgba(0,0,0,.25);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  overflow: hidden;
+}
+
+.i-about .icon-box { background: var(--blue); }
+.i-projects .icon-box { background: #ff58bf; }
+.i-skills .icon-box { background: var(--yellow); }
+.i-cv .icon-box { background: var(--purple-icon); }
+.i-contact .icon-box { background: var(--green); }
+
+.desktop-icon:hover .icon-box,
+.desktop-icon:focus-visible .icon-box {
+  transform: translateY(-4px) scale(1.04);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+.scrapbook-note {
+  position: absolute;
+  right: 320px;
+  top: 125px;
+  width: 315px;
+  z-index: 15;
+  border: 3px solid var(--dark);
+  background:
+    linear-gradient(#8fcdf3 1px, transparent 1px),
+    #fff9ef;
+  background-size: 100% 27px;
+  box-shadow: 5px 5px 0 rgba(0,0,0,.22);
+  padding: 16px 18px 16px 58px;
+  transform: rotate(.8deg);
+  cursor: grab;
+}
+
+.scrapbook-note::before {
+  content: "📎";
+  position: absolute;
+  left: 12px;
+  top: -18px;
+  font-size: 52px;
+  transform: rotate(-13deg);
+}
+
+.scrapbook-note h2 {
+  margin: 0 0 5px;
+  font-family: var(--hand);
+  font-size: 24px;
+}
+
+.scrapbook-note p {
+  margin: 0;
+  line-height: 1.45;
+  font-family: var(--hand);
+  font-size: 18px;
+}
+
+.window {
+  position: absolute;
+  width: 620px;
+  max-height: 68vh;
+  display: none;
+  overflow: hidden;
+  border: 3px solid var(--dark);
+  background: var(--soft-pink);
+  box-shadow: var(--shadow);
+  z-index: 50;
+  resize: both;
+  min-width: 340px;
+  min-height: 160px;
+}
+
+.window.active {
+  display: block;
+  animation: pop .18s ease;
+}
+
+.window.minimised {
+  width: 230px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  resize: none;
+  overflow: hidden !important;
+}
+
+.window.minimised .content { display: none; }
+
+@keyframes pop {
+  from { opacity: .2; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.title-bar {
+  height: 42px;
+  background: linear-gradient(90deg, #32aaf5, #f036bf);
+  border-bottom: 3px solid var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  color: white;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+  cursor: grab;
+  user-select: none;
+}
+
+.window.minimised .title-bar { border-bottom: none; }
+
+.title-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.zoom-controls button,
+.window-buttons button {
+  border: 2px solid var(--dark);
+  background: var(--yellow);
+  font-weight: 900;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+}
+
+.window-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.content {
+  padding: 24px;
+  overflow-y: auto;
+  max-height: calc(68vh - 42px);
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+.content h2 {
+  margin-top: 0;
+  font-size: 30px;
+}
+
+.replacement-note {
+  border: 3px solid var(--dark);
+  background: var(--yellow);
+  box-shadow: 4px 4px 0 rgba(0,0,0,.17);
+  padding: 14px;
+  margin-top: 18px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  border: 3px solid var(--dark);
+  padding: 15px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.18);
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translate(-2px, -2px);
+}
+
+.card h3 { margin: 0 0 8px; }
+
+.tag {
+  display: inline-block;
+  border: 2px solid var(--dark);
+  background: #d7b4ff;
+  padding: 5px 8px;
+  margin: 5px 4px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.button {
+  display: inline-block;
+  border: 3px solid var(--dark);
+  background: var(--blue);
+  color: var(--dark);
+  text-decoration: none;
+  padding: 10px 14px;
+  margin-top: 12px;
+  margin-right: 8px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,.2);
+  font-weight: 900;
+}
+
+a {
+  color: #5b00b7;
+  font-weight: 800;
+}
+
+.cv-content {
+  background:
+    linear-gradient(#8fcdf3 1px, transparent 1px),
+    #fff9ef;
+  background-size: 100% 30px;
+}
+
+.cv-content h2 {
+  font-family: var(--hand);
+  font-size: 34px;
+}
+
+.cv-content h3 {
+  display: inline-block;
+  background: var(--yellow);
+  border: 2px solid var(--dark);
+  padding: 4px 9px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.14);
+  margin-bottom: 4px;
+}
+
+.cv-content ul {
+  margin-top: 6px;
+  padding-left: 22px;
+}
+
+.dock {
+  position: fixed;
+  bottom: 18px;
+  left: 24px;
+  right: 24px;
+  min-height: 55px;
+  z-index: 120;
+  background: #ffe4f5;
+  border: 3px solid var(--dark);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+}
+
+.dock-label {
+  background: var(--green);
+  border: 3px solid var(--dark);
+  padding: 8px 12px;
+}
+
+.dock-item {
+  display: none;
+  border: 2px solid var(--dark);
+  background: white;
+  padding: 7px 10px;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-weight: 900;
+}
+
+.dock-item.show { display: inline-block; }
+
+.draggable-box { cursor: grab; }
+.draggable-box:active, .title-bar:active { cursor: grabbing; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 850px) {
+  body { overflow-y: auto; }
+
+  .topbar,
+  .hero-note,
+  .icons,
+  .window,
+  .scrapbook-note {
+    position: static;
+    width: auto;
+    margin: 18px;
+    transform: none;
+  }
+
+  .icons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .window {
+    max-height: none;
+    resize: none;
+  }
+
+  .content {
+    max-height: none;
+  }
+
+  .dock {
+    position: static;
+    margin: 18px;
+  }
+}
+
+/* Retro boot loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #7d32da, #d52ada, #ff8dce);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loader-box {
+  width: 450px;
+  padding: 25px;
+  border: 3px solid var(--dark);
+  background: #f8eaff;
+  box-shadow: var(--shadow);
+  font-family: "Courier New", monospace;
+  color: var(--dark);
+  text-align: center;
+}
+
+#boot-text {
+  min-height: 40px;
+  white-space: pre-line;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.loader-bar {
+  width: 100%;
+  height: 22px;
+  border: 3px solid var(--dark);
+  background: #fff;
+  overflow: hidden;
+}
+
+.loader-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #63cfff, #d7b4ff, #ff58bf);
+  animation: loadBar 2s ease forwards;
+}
+
+@keyframes loadBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+</style>
+</head>
+
+<body>
+<div id="loader" aria-label="Portfolio loading screen">
+  <div class="loader-box">
+    <p id="boot-text">INITIALISING SARISH OS...</p>
+    <div class="loader-bar" aria-hidden="true">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+</div>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="topbar" role="banner">
+  <span class="os-badge" aria-label="Sarish OS">🎮 SARISH OS</span>
+  <span class="clock" id="clock" aria-label="Current time">--:--</span>
+</header>
+
+<main id="main-content">
+  <section class="hero-note draggable-box" aria-labelledby="main-heading">
+    <h1 id="main-heading">Sarish Akhtar</h1>
+    <p>Computer Science graduate interested in IT support, systems, data handling, and tech related experiences.</p>
+  </section>
+
+  <nav class="icons" aria-label="Portfolio sections">
+    <button class="desktop-icon i-about" data-window="about" aria-controls="about" aria-expanded="true">
+      <div class="icon-box" aria-hidden="true">💬</div>
+      <b>About</b>
+    </button>
+
+    <button class="desktop-icon i-projects" data-window="projects" aria-controls="projects" aria-expanded="false">
+      <div class="icon-box" aria-hidden="true">📁</div>
+      <b>Projects</b>
+    </button>
+
+    <button class="desktop-icon i-skills" data-window="skills" aria-controls="skills" aria-expanded="false">
+      <div class="icon-box" aria-hidden="true">💼</div>
+      <b>Skills</b>
+    </button>
+
+    <button class="desktop-icon i-contact" data-window="contact" aria-controls="contact" aria-expanded="false">
+      <div class="icon-box" aria-hidden="true">📮</div>
+      <b>Contact</b>
+    </button>
+
+    <button class="desktop-icon i-cv" data-window="cv" aria-controls="cv" aria-expanded="false">
+      <div class="icon-box" aria-hidden="true">📄</div>
+      <b>CV</b>
+    </button>
+  </nav>
+
+  <aside class="scrapbook-note draggable-box" aria-labelledby="portfolio-note-title">
+    <h2 id="portfolio-note-title">Portfolio Website</h2>
+    <p>A fun and creative portfolio with easy navigation.</p>
+  </aside>
+
+  <section class="window active" id="about" style="left: 475px; top: 235px; width: 620px;" role="dialog" aria-labelledby="about-title">
+    <div class="title-bar">
+      <div class="title-left">
+        <span id="about-title">ABOUT_ME.TXT</span>
+        <div class="zoom-controls" aria-label="About text size controls">
+          <button type="button" data-zoom-out="about" aria-label="Make About text smaller">−</button>
+          <button type="button" data-zoom-reset="about" aria-label="Reset About text size">⟳</button>
+          <button type="button" data-zoom-in="about" aria-label="Make About text larger">+</button>
+        </div>
+      </div>
+      <div class="window-buttons">
+        <button type="button" data-minimise="about" aria-label="Minimise About window">−</button>
+        <button type="button" data-close="about" aria-label="Close About window">×</button>
+      </div>
+    </div>
+    <div class="content" id="about-content">
+      <h2>About Me</h2>
+      <p>I’m a Computer Science graduate based in Luton, with an interest in IT support, systems, data handling, and structured professional environments.</p>
+      <p>I enjoy solving problems, organising information, and working with digital tools. I’m currently building my technical confidence through practical projects and improving my understanding of databases, web development, and troubleshooting.</p>
+      <div class="replacement-note">
+        <strong>Currently focused on:</strong> building my career, improving my technical confidence, and developing a portfolio that reflects both creativity and professional growth.
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="projects" style="left: 230px; top: 210px;" role="dialog" aria-labelledby="projects-title" aria-hidden="true">
+    <div class="title-bar">
+      <span id="projects-title">PROJECTS_FOLDER</span>
+      <div class="window-buttons">
+        <button type="button" data-minimise="projects" aria-label="Minimise Projects window">−</button>
+        <button type="button" data-close="projects" aria-label="Close Projects window">×</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>A Pirate’s Fortune</h3>
+          <p>A browser-based educational maths game designed for KS2 learners, focusing on accessibility for ADHD and neurodiverse users. Built using Python and Pygame with structured game mechanics.</p>
+          <span class="tag">Python</span><span class="tag">Pygame</span><span class="tag">Accessibility</span><span class="tag">Dissertation</span>
+          <br>
+          <a class="button" href="pirate_game_project.pdf" target="_blank" rel="noopener noreferrer">View Project</a>
+          <a class="button" href="pirate_game_project.pdf" download>Download PDF</a>
+        </article>
+        <article class="card">
+          <h3>Data Handling & SQL</h3>
+          <p>SQL practice focused on retrieving, filtering, and organising structured data using logical queries.</p>
+          <span class="tag">SQL</span><span class="tag">Data</span>
+        </article>
+        <article class="card">
+          <h3>IT Setup & Troubleshooting</h3>
+          <p>Practical work around configuring systems, resolving software issues, and applying problem-solving steps.</p>
+          <span class="tag">Windows</span><span class="tag">Support</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="window" id="skills" style="left: 280px; top: 250px;" role="dialog" aria-labelledby="skills-title" aria-hidden="true">
+    <div class="title-bar">
+      <span id="skills-title">SKILLS.EXE</span>
+      <div class="window-buttons">
+        <button type="button" data-minimise="skills" aria-label="Minimise Skills window">−</button>
+        <button type="button" data-close="skills" aria-label="Close Skills window">×</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2>Skills</h2>
+      <h3>Technical</h3>
+      <p>
+        <span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Microsoft Office</span><span class="tag">Windows</span>
+      </p>
+      <h3>Administrative + Core</h3>
+      <p>
+        <span class="tag">Data Entry</span><span class="tag">Email Handling</span><span class="tag">Organisation</span><span class="tag">Communication</span><span class="tag">Problem Solving</span><span class="tag">Attention to Detail</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="window" id="cv" style="left: 360px; top: 275px; width: 650px;" role="dialog" aria-labelledby="cv-title" aria-hidden="true">
+    <div class="title-bar">
+      <span id="cv-title">CV</span>
+      <div class="window-buttons">
+        <button type="button" data-minimise="cv" aria-label="Minimise CV window">−</button>
+        <button type="button" data-close="cv" aria-label="Close CV window">×</button>
+      </div>
+    </div>
+    <div class="content cv-content">
+      <h2>Sarish Akhtar</h2>
+      <p><strong>Luton, UK</strong> | <a href="mailto:Sarish.akhtar@gmail.com">Sarish.akhtar@gmail.com</a> | <a href="https://www.linkedin.com/in/sarishakhtar" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+
+      <p><a class="button" href="Sarish_Akhtar_CV.docx" download>Download CV</a></p>
+
+      <div class="replacement-note">
+        Computer Science graduate with a strong interest in administrative, IT support, and office-based roles. Experienced in working with systems, handling data, and resolving problems in fast-paced environments.
+      </div>
+
+      <h3>Education</h3>
+      <ul>
+        <li>Health & Social Care Diploma D*D*</li>
+        <li>ICT Sub-Diploma D*</li>
+        <li>University of Hertfordshire – BSc (Hons) Computer Science (2022 – 2025)</li>
+        <li>Relevant Modules: Databases, Software Engineering, Web Development, Programming</li>
+      </ul>
+
+      <h3>Work Experience</h3>
+      <p><strong>Team Member – Chopstix</strong> (May 2023 – July 2023)</p>
+      <ul>
+        <li>Managed POS transactions and customer payments accurately.</li>
+        <li>Resolved customer issues in a fast-paced environment.</li>
+        <li>Maintained organisation under pressure and prioritised tasks effectively.</li>
+        <li>Communicated with customers daily, building strong interpersonal skills.</li>
+      </ul>
+
+      <h3>Projects & Technical Experience</h3>
+      <p><strong>Data Handling & SQL Practice</strong></p>
+      <ul>
+        <li>Wrote SQL queries to retrieve and filter structured data.</li>
+        <li>Applied logical thinking to organise and analyse datasets.</li>
+      </ul>
+
+      <p><strong>IT Setup & Troubleshooting</strong></p>
+      <ul>
+        <li>Configured systems and resolved software issues.</li>
+        <li>Demonstrated practical IT support skills.</li>
+        <li>Completed “Build a Website Using HTML, CSS & GitHub” via Codecademy.</li>
+        <li>Completed “Learn HTML Fundamentals” via Codecademy.</li>
+      </ul>
+
+      <h3>Additional Experience</h3>
+      <p><strong>Residential Care Assistant – Alicia Care Home</strong></p>
+      <ul>
+        <li>Maintained accurate records and followed procedures.</li>
+        <li>Communicated effectively with staff and residents.</li>
+      </ul>
+
+      <h3>Skills</h3>
+      <p>
+        <span class="tag">Microsoft Office Suite</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span><span class="tag">Windows</span>
+        <span class="tag">Data Entry</span><span class="tag">Organisation</span><span class="tag">Email Handling</span>
+        <span class="tag">Communication</span><span class="tag">Problem Solving</span><span class="tag">Time Management</span><span class="tag">Attention to Detail</span><span class="tag">Strong Work Ethic</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="window" id="contact" style="left: 610px; top: 255px; width: 520px;" role="dialog" aria-labelledby="contact-title" aria-hidden="true">
+    <div class="title-bar">
+      <span id="contact-title">CONTACT.MAIL</span>
+      <div class="window-buttons">
+        <button type="button" data-minimise="contact" aria-label="Minimise Contact window">−</button>
+        <button type="button" data-close="contact" aria-label="Close Contact window">×</button>
+      </div>
+    </div>
+    <div class="content">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:Sarish.akhtar@gmail.com">Sarish.akhtar@gmail.com</a></p>
+      <p>GitHub: <a href="https://github.com/sarish02" target="_blank" rel="noopener noreferrer">github.com/sarish02</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/sarishakhtar" target="_blank" rel="noopener noreferrer">linkedin.com/in/sarishakhtar</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="dock" role="contentinfo">
+  <span class="dock-label">Open windows:</span>
+  <button class="dock-item" data-restore="about">About</button>
+  <button class="dock-item" data-restore="projects">Projects</button>
+  <button class="dock-item" data-restore="skills">Skills</button>
+  <button class="dock-item" data-restore="cv">CV</button>
+  <button class="dock-item" data-restore="contact">Contact</button>
+</footer>
+
+<script>
+const openButtons = document.querySelectorAll("[data-window]");
+const closeButtons = document.querySelectorAll("[data-close]");
+const minimiseButtons = document.querySelectorAll("[data-minimise]");
+const restoreButtons = document.querySelectorAll("[data-restore]");
+const draggableItems = document.querySelectorAll(".window, .draggable-box");
+let topZ = 200;
+
+function bringToFront(item) {
+  topZ += 1;
+  item.style.zIndex = topZ;
+}
+
+function setWindowState(id, isOpen) {
+  const trigger = document.querySelector(`[data-window="${id}"]`);
+  const win = document.getElementById(id);
+
+  if (trigger) {
+    trigger.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  if (win) {
+    win.setAttribute("aria-hidden", String(!isOpen));
+  }
+}
+
+function showDockButton(id, show) {
+  const btn = document.querySelector(`[data-restore="${id}"]`);
+  if (!btn) return;
+  if (show) btn.classList.add("show");
+  else btn.classList.remove("show");
+}
+
+function openWindow(id) {
+  const win = document.getElementById(id);
+  win.classList.add("active");
+  win.classList.remove("minimised");
+  showDockButton(id, false);
+  setWindowState(id, true);
+  bringToFront(win);
+}
+
+function closeWindow(id) {
+  const win = document.getElementById(id);
+  win.classList.remove("active");
+  win.classList.remove("minimised");
+  showDockButton(id, false);
+  setWindowState(id, false);
+}
+
+function minimiseWindow(id) {
+  const win = document.getElementById(id);
+  win.classList.add("minimised");
+  showDockButton(id, true);
+}
+
+function playClickSound() {
+  // Sound removed to avoid browser/autoplay issues.
+}
+
+openButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    openWindow(button.dataset.window);
+  });
+});
+
+closeButtons.forEach(button => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closeWindow(button.dataset.close);
+  });
+});
+
+minimiseButtons.forEach(button => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    minimiseWindow(button.dataset.minimise);
+  });
+});
+
+restoreButtons.forEach(button => {
+  button.addEventListener("click", () => openWindow(button.dataset.restore));
+});
+
+draggableItems.forEach(item => {
+  item.addEventListener("mousedown", () => bringToFront(item));
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let startLeft = 0;
+  let startTop = 0;
+  const handle = item.classList.contains("window") ? item.querySelector(".title-bar") : item;
+
+  handle.addEventListener("mousedown", (event) => {
+    if (event.target.tagName === "BUTTON") return;
+    if (window.innerWidth < 850) return;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    startLeft = item.offsetLeft;
+    startTop = item.offsetTop;
+    bringToFront(item);
+    event.preventDefault();
+  });
+
+  document.addEventListener("mousemove", (event) => {
+    if (!dragging) return;
+    item.style.left = `${startLeft + event.clientX - startX}px`;
+    item.style.top = `${startTop + event.clientY - startY}px`;
+  });
+
+  document.addEventListener("mouseup", () => {
+    dragging = false;
+  });
+});
+
+const zoomState = { about: 18 };
+
+function applyZoom(id) {
+  const content = document.getElementById(`${id}-content`);
+  if (!content) return;
+  content.style.fontSize = `${zoomState[id]}px`;
+}
+
+document.querySelectorAll("[data-zoom-in]").forEach(button => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const id = button.dataset.zoomIn;
+    zoomState[id] = Math.min(24, (zoomState[id] || 18) + 1);
+    applyZoom(id);
+  });
+});
+
+document.querySelectorAll("[data-zoom-out]").forEach(button => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const id = button.dataset.zoomOut;
+    zoomState[id] = Math.max(13, (zoomState[id] || 18) - 1);
+    applyZoom(id);
+  });
+});
+
+document.querySelectorAll("[data-zoom-reset]").forEach(button => {
+  button.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const id = button.dataset.zoomReset;
+    zoomState[id] = 18;
+    applyZoom(id);
+  });
+});
+
+function updateClock() {
+  const clock = document.getElementById("clock");
+  clock.textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+
+<script>
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    const loader = document.getElementById("loader");
+    if (loader) loader.style.display = "none";
+  }, 2000);
+});
+</script>
+
+</body>
+</html>
